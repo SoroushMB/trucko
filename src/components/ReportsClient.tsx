@@ -3,6 +3,7 @@
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { Download, FileSpreadsheet, Filter, Search } from "lucide-react";
+import Link from "next/link";
 import { useRef, useState } from "react";
 import { REPORT_MANIFESTS } from "@/data/logistics";
 import { MobileDock } from "./MobileDock";
@@ -64,7 +65,7 @@ export function ReportsClient() {
   return (
     <div
       ref={rootRef}
-      className="min-h-screen bg-[var(--surface-canvas)] p-2 pb-20 sm:p-3.5 md:pb-3.5"
+      className="min-h-screen bg-[var(--surface-canvas)] p-2 pb-20 sm:p-3.5 lg:pb-3.5"
     >
       <div className="mx-auto flex min-h-[calc(100vh-1.75rem)] max-w-[1440px] flex-col overflow-hidden rounded-[28px] border border-[var(--border-glass)] bg-[var(--surface-frame)] shadow-[var(--shadow-glass)]">
         <TopNavBar activeId="reports" variant="command" />
@@ -110,7 +111,7 @@ export function ReportsClient() {
                   className={`press-feedback rounded-full px-3 py-1.5 text-xs font-semibold ${
                     filterStatus === st
                       ? "bg-[#ff571a] text-white"
-                      : "bg-black/[0.04] text-[var(--text-secondary)] hover:text-[var(--text-primary)] dark:bg-white/[0.06]"
+                      : "bg-[var(--surface-subcard-muted)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
                   }`}
                 >
                   {st}
@@ -150,10 +151,12 @@ export function ReportsClient() {
                 {filtered.map((row) => (
                   <tr
                     key={row.id}
-                    className="rep-row transition-colors hover:bg-white/60 dark:hover:bg-white/[0.03]"
+                    className="rep-row transition-colors hover:bg-[var(--surface-subcard)]"
                   >
                     <td className="py-3.5 pe-3 font-extrabold text-[var(--text-primary)]">
-                      <bdi dir="ltr">{row.code}</bdi>
+                      <Link href="/shipments" className="hover:text-[#ff571a] transition-colors">
+                        <bdi dir="ltr">{row.code}</bdi>
+                      </Link>
                     </td>
                     <td className="px-3 py-3.5 font-semibold text-[var(--text-primary)]">
                       {row.corridor}

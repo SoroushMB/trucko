@@ -85,7 +85,7 @@ export function FleetOpsClient() {
   return (
     <div
       ref={rootRef}
-      className="min-h-screen bg-[var(--surface-canvas)] p-2 pb-20 sm:p-3.5 md:pb-3.5"
+      className="min-h-screen bg-[var(--surface-canvas)] p-2 pb-20 sm:p-3.5 lg:pb-3.5"
     >
       <div className="mx-auto flex min-h-[calc(100vh-1.75rem)] max-w-[1440px] flex-col overflow-hidden rounded-[28px] border border-[var(--border-glass)] bg-[var(--surface-frame)] shadow-[var(--shadow-glass)]">
         <TopNavBar activeId="fleet" variant="command" />
@@ -197,7 +197,7 @@ export function FleetOpsClient() {
                             className={`flex h-3 w-3 items-center justify-center rounded-full ${
                               rowIdx === 0
                                 ? "bg-[#ff571a] ring-4 ring-[#ff571a]/20"
-                                : "border border-slate-300 bg-[var(--surface-subcard)]"
+                                : "border border-slate-300 bg-[var(--surface-subcard)] dark:border-slate-600"
                             }`}
                           />
                           <span className="tabular-nums-fa text-xs font-bold text-[var(--text-secondary)]">
@@ -205,7 +205,7 @@ export function FleetOpsClient() {
                           </span>
                         </div>
 
-                        <div className="bg-hatch-subtle relative ms-1.5 flex min-h-[76px] flex-wrap items-center gap-2 rounded-2xl border-s border-dashed border-slate-300/70 p-2.5">
+                        <div className="bg-hatch-subtle relative ms-1.5 flex min-h-[76px] flex-wrap items-center gap-2 rounded-2xl border-s border-dashed border-slate-300/70 p-2.5 dark:border-slate-600/60">
                           {items.map((item) => {
                             const isActive = item.id === activeScheduleId;
                             return (

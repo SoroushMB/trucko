@@ -1,4 +1,13 @@
-export type NavId = "command" | "hub" | "fleet" | "analytics" | "reports";
+export type NavId =
+  | "command"
+  | "flow"
+  | "warehouses"
+  | "hub"
+  | "fleet"
+  | "analytics"
+  | "reports"
+  | "shipments"
+  | "settings";
 
 export interface NavTab {
   id: NavId;
@@ -8,8 +17,10 @@ export interface NavTab {
 
 export const NAV_TABS: NavTab[] = [
   { id: "command", label: "فرمان", href: "/" },
+  { id: "flow", label: "جریان", href: "/flow" },
+  { id: "warehouses", label: "انبارها", href: "/warehouses" },
   { id: "hub", label: "هاب هوشمند", href: "/hub" },
-  { id: "fleet", label: "ناوگان و محوطه", href: "/fleet" },
+  { id: "fleet", label: "ناوگان", href: "/fleet" },
   { id: "analytics", label: "تحلیل‌ها", href: "/analytics" },
   { id: "reports", label: "گزارش‌ها", href: "/reports" },
 ];
@@ -376,3 +387,341 @@ export const REPORT_MANIFESTS: ReportManifestRow[] = [
     updatedAt: "۳ ساعت پیش",
   },
 ];
+
+export interface DockBayStatus {
+  id: string;
+  bayName: string;
+  truckCode: string;
+  cargoTitle: string;
+  progress: number;
+  progressLabel: string;
+  status: "در حال بارگیری" | "آماده اعزام" | "تخلیه تکمیل";
+  eta: string;
+}
+
+export const DOCK_BAYS: DockBayStatus[] = [
+  {
+    id: "bay-1",
+    bayName: "اسکله بارگیری ۰۱",
+    truckCode: "TRK#45272",
+    cargoTitle: "محموله کانتینری بندرعباس",
+    progress: 84,
+    progressLabel: "۸۴٪",
+    status: "در حال بارگیری",
+    eta: "۱۸ دقیقه تا حرکت",
+  },
+  {
+    id: "bay-2",
+    bayName: "اسکله بارگیری ۰۲",
+    truckCode: "TRK#48109",
+    cargoTitle: "قطعات صنعتی خودرو",
+    progress: 100,
+    progressLabel: "۱۰۰٪",
+    status: "تخلیه تکمیل",
+    eta: "آماده پلمپ",
+  },
+  {
+    id: "bay-3",
+    bayName: "اسکله بارگیری ۰۳",
+    truckCode: "TRK#39044",
+    cargoTitle: "محموله دارویی زنجیره سرد",
+    progress: 48,
+    progressLabel: "۴۸٪",
+    status: "آماده اعزام",
+    eta: "۴۲ دقیقه تا حرکت",
+  },
+];
+
+export interface FlowRouteItem {
+  id: string;
+  code: string;
+  title: string;
+  origin: string;
+  hub: string;
+  destination: string;
+  speed: string;
+  progress: number;
+  progressFa: string;
+  fuelSaved: string;
+  status: string;
+  checkpoints: Array<{ place: string; time: string; done: boolean }>;
+}
+
+export const FLOW_ROUTES: FlowRouteItem[] = [
+  {
+    id: "flow-1",
+    code: "#521-874-KPL",
+    title: "کریدور ترانزیت جنوب ← مرکز",
+    origin: "استانبول، ترکیه",
+    hub: "بندر شهید رجایی",
+    destination: "پایانه مرکزی تهران",
+    speed: "۸۴ کیلومتر/ساعت",
+    progress: 72,
+    progressFa: "۷۲٪",
+    fuelSaved: "۱۸٪ صرفه‌جویی",
+    status: "در مسیر",
+    checkpoints: [
+      { place: "گمرک بازرگان — ترخیص الکترونیک", time: "۰۸:۱۵", done: true },
+      { place: "پایانه بندر شهید رجایی — تعویض بوژی", time: "۱۳:۴۰", done: true },
+      { place: "ایستگاه ریلی قم — پایش دما و پلمپ", time: "۱۷:۲۰", done: false },
+      { place: "تخلیه نهایی — هاب آپرین تهران", time: "۱۹:۴۵", done: false },
+    ],
+  },
+  {
+    id: "flow-2",
+    code: "#894-210-IRX",
+    title: "کریدور شمال‌غرب ← اصفهان",
+    origin: "ترابزون، ترکیه",
+    hub: "گمرک جلفا",
+    destination: "منطقه ویژه اصفهان",
+    speed: "۷۶ کیلومتر/ساعت",
+    progress: 86,
+    progressFa: "۸۶٪",
+    fuelSaved: "۲۱٪ صرفه‌جویی",
+    status: "در حال تخلیه",
+    checkpoints: [
+      { place: "ورود به مرز جلفا — اسکن ایکس‌ری", time: "۰۶:۵۰", done: true },
+      { place: "هاب تبریز — انتقال به کشنده جاده‌ای", time: "۱۱:۰۵", done: true },
+      { place: "ورودی اتوبان کاشان — پلمپ تأییدشده", time: "۱۵:۱۰", done: true },
+      { place: "تخلیه در انبار زنجیره سرد اصفهان", time: "۱۶:۳۰", done: false },
+    ],
+  },
+  {
+    id: "flow-3",
+    code: "#YMLU 890123",
+    title: "محور ریلی بندرعباس ← مشهد",
+    origin: "اسکله ۵ بندرعباس",
+    hub: "پایانه ریلی یزد",
+    destination: "بارانداز شرق مشهد",
+    speed: "۹۲ کیلومتر/ساعت",
+    progress: 58,
+    progressFa: "۵۸٪",
+    fuelSaved: "۱۶٪ صرفه‌جویی",
+    status: "بارگیری ریلی",
+    checkpoints: [
+      { place: "اسکله ۵ — بارگیری با جرثقیل برقی", time: "۰۹:۰۰", done: true },
+      { place: "ایستگاه سیرجان — کنترل محور و وزن", time: "۱۲:۲۰", done: true },
+      { place: "هاب یزد — اتصال به قطار سریع‌السیر", time: "۱۸:۰۰", done: false },
+      { place: "تحویل نهایی — پایانه مشهد", time: "۲۳:۱۵", done: false },
+    ],
+  },
+];
+
+export interface WarehouseNode {
+  id: string;
+  name: string;
+  city: string;
+  zoneCode: string;
+  capacityUsed: number;
+  capacityLabel: string;
+  freeSlots: string;
+  temperature: string;
+  activeDocks: string;
+  status: "پایدار" | "پرتراکم" | "هشدار ظرفیت";
+  zones: Array<{ title: string; fill: number; fillLabel: string }>;
+}
+
+export const WAREHOUSE_NODES: WarehouseNode[] = [
+  {
+    id: "wh-raj",
+    name: "پایانه کانتینری شهید رجایی",
+    city: "بندرعباس",
+    zoneCode: "WH-BND-01",
+    capacityUsed: 82,
+    capacityLabel: "۸۲٪",
+    freeSlots: "۴۱۲ جایگاه",
+    temperature: "۲۲°C",
+    activeDocks: "۱۴ از ۱۶ سکو",
+    status: "پایدار",
+    zones: [
+      { title: "منطقه A — کانتینر ۴۰ فوت", fill: 86, fillLabel: "۸۶٪" },
+      { title: "منطقه B — بارهای ترانزیتی", fill: 78, fillLabel: "۷۸٪" },
+      { title: "منطقه C — محموله ویژه", fill: 64, fillLabel: "۶۴٪" },
+    ],
+  },
+  {
+    id: "wh-aprin",
+    name: "مرکز لجستیک و ریلی آپرین",
+    city: "تهران",
+    zoneCode: "WH-THR-04",
+    capacityUsed: 72,
+    capacityLabel: "۷۲٪",
+    freeSlots: "۵۳۸ جایگاه",
+    temperature: "۱۹°C",
+    activeDocks: "۱۱ از ۱۲ سکو",
+    status: "پایدار",
+    zones: [
+      { title: "خط ۱ — تخلیه واگن باری", fill: 74, fillLabel: "۷۴٪" },
+      { title: "خط ۲ — سورتینگ نوار نقاله", fill: 81, fillLabel: "۸۱٪" },
+      { title: "خط ۳ — بسته‌بندی سریع", fill: 58, fillLabel: "۵۸٪" },
+    ],
+  },
+  {
+    id: "wh-esf",
+    name: "انبار هوشمند زنجیره سرد",
+    city: "اصفهان",
+    zoneCode: "WH-ESF-02",
+    capacityUsed: 91,
+    capacityLabel: "۹۱٪",
+    freeSlots: "۹۴ جایگاه",
+    temperature: "۴°C",
+    activeDocks: "۸ از ۸ سکو",
+    status: "هشدار ظرفیت",
+    zones: [
+      { title: "سالن یخچالی دارویی", fill: 94, fillLabel: "۹۴٪" },
+      { title: "سالن محصولات فاسدشدنی", fill: 88, fillLabel: "۸۸٪" },
+      { title: "بخش قرنطینه و کنترل", fill: 72, fillLabel: "۷۲٪" },
+    ],
+  },
+  {
+    id: "wh-jolfa",
+    name: "گمرک و بارانداز شمال‌غرب",
+    city: "جلفا",
+    zoneCode: "WH-JLF-03",
+    capacityUsed: 74,
+    capacityLabel: "۷۴٪",
+    freeSlots: "۱۸۶ جایگاه",
+    temperature: "۱۵°C",
+    activeDocks: "۶ از ۸ سکو",
+    status: "پرتراکم",
+    zones: [
+      { title: "گیت ۱ — ترانزیت ترکیه", fill: 82, fillLabel: "۸۲٪" },
+      { title: "گیت ۲ — پلمپ ریلی", fill: 69, fillLabel: "۶۹٪" },
+      { title: "بخش نگهداری موقت", fill: 61, fillLabel: "۶۱٪" },
+    ],
+  },
+  {
+    id: "wh-mhd",
+    name: "پایانه شرق و کریدور آسیای میانه",
+    city: "مشهد",
+    zoneCode: "WH-MHD-05",
+    capacityUsed: 56,
+    capacityLabel: "۵۶٪",
+    freeSlots: "۶۱۰ جایگاه",
+    temperature: "۱۸°C",
+    activeDocks: "۷ از ۱۰ سکو",
+    status: "پایدار",
+    zones: [
+      { title: "محوطه کانتینر استاندارد", fill: 52, fillLabel: "۵۲٪" },
+      { title: "ترمینال صادراتی شرق", fill: 65, fillLabel: "۶۵٪" },
+      { title: "بخش بسته‌بندی پالت", fill: 49, fillLabel: "۴۹٪" },
+    ],
+  },
+  {
+    id: "wh-yzd",
+    name: "هاب ریلی فلات مرکزی",
+    city: "یزد",
+    zoneCode: "WH-YZD-06",
+    capacityUsed: 63,
+    capacityLabel: "۶۳٪",
+    freeSlots: "۳۲۰ جایگاه",
+    temperature: "۲۴°C",
+    activeDocks: "۵ از ۸ سکو",
+    status: "پایدار",
+    zones: [
+      { title: "سکوهای بارگیری معدنی", fill: 71, fillLabel: "۷۱٪" },
+      { title: "نگهداری کانتینر خالی", fill: 54, fillLabel: "۵۴٪" },
+      { title: "ایستگاه تعمیرات واگن", fill: 60, fillLabel: "۶۰٪" },
+    ],
+  },
+];
+
+export interface ShipmentRecord {
+  id: string;
+  code: string;
+  mode: "ریلی" | "جاده‌ای" | "ترکیبی";
+  title: string;
+  origin: string;
+  destination: string;
+  status: "در مسیر" | "تحویل‌شده" | "ترخیص گمرکی" | "نیاز به بازبینی";
+  progress: number;
+  progressFa: string;
+  weight: string;
+  dimensions: string;
+  temp: string;
+  humidity: string;
+  sealId: string;
+  carrier: string;
+  image: string;
+  eta: string;
+}
+
+export const SHIPMENT_RECORDS: ShipmentRecord[] = [
+  {
+    id: "sh-1",
+    code: "#521-874-KPL",
+    mode: "ترکیبی",
+    title: "تجهیزات الکترونیک و بسته‌بندی صنعتی",
+    origin: "استانبول، ترکیه",
+    destination: "پایانه مرکزی تهران",
+    status: "در مسیر",
+    progress: 72,
+    progressFa: "۷۲٪",
+    weight: "۲۴٫۸ تن",
+    dimensions: "۱۲٫۱۹ × ۲٫۴۴ × ۲٫۵۹ متر",
+    temp: "۲۱°C",
+    humidity: "۴۶٪",
+    sealId: "SEAL-TR-99412",
+    carrier: "ناوگان ترکیبی تراکو ۰۴",
+    image: "/images/rail-containers.png",
+    eta: "۴ ساعت دیگر",
+  },
+  {
+    id: "sh-2",
+    code: "#YMLU 890123",
+    mode: "ریلی",
+    title: "کانتینر ۴۰ فوت High Cube صادراتی",
+    origin: "بندر شهید رجایی",
+    destination: "پایانه آپرین تهران",
+    status: "تحویل‌شده",
+    progress: 100,
+    progressFa: "۱۰۰٪",
+    weight: "۲۸٫۲ تن",
+    dimensions: "۱۲٫۱۹ × ۲٫۴۴ × ۲٫۸۹ متر",
+    temp: "۲۲°C",
+    humidity: "۴۸٪",
+    sealId: "SEAL-IR-89012",
+    carrier: "قطار باری سریع ۰۹",
+    image: "/images/container-orange-mini.png",
+    eta: "تحویل ثبت شد",
+  },
+  {
+    id: "sh-3",
+    code: "TRK#45272",
+    mode: "جاده‌ای",
+    title: "محموله سنگین کانتینری اسکله ۵",
+    origin: "اسکله ۵، منطقه A",
+    destination: "انبار مرکزی تهران",
+    status: "ترخیص گمرکی",
+    progress: 64,
+    progressFa: "۶۴٪",
+    weight: "۱۹٫۵ تن",
+    dimensions: "۱۲٫۱۹ × ۲٫۴۴ × ۲٫۵۹ متر",
+    temp: "۲۳°C",
+    humidity: "۴۴٪",
+    sealId: "SEAL-ZD-45272",
+    carrier: "کشنده سنگین #۴۵۲۷۲",
+    image: "/images/red-cargo-truck.png",
+    eta: "۶ ساعت دیگر",
+  },
+  {
+    id: "sh-4",
+    code: "#TRHU 559871",
+    mode: "ریلی",
+    title: "محموله قطعات صنعتی و زنجیره سرد",
+    origin: "پایانه ریلی یزد",
+    destination: "بارانداز شرق مشهد",
+    status: "نیاز به بازبینی",
+    progress: 48,
+    progressFa: "۴۸٪",
+    weight: "۲۶٫۴ تن",
+    dimensions: "۱۲٫۱۹ × ۲٫۴۴ × ۲٫۵۹ متر",
+    temp: "۱۸°C",
+    humidity: "۴۲٪",
+    sealId: "SEAL-YZ-55987",
+    carrier: "واگن باری ۰۷",
+    image: "/images/container-white-mini.png",
+    eta: "بازبینی فنی",
+  },
+];
+

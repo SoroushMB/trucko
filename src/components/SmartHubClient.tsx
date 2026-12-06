@@ -151,7 +151,7 @@ export function SmartHubClient() {
   return (
     <div
       ref={rootRef}
-      className="min-h-screen bg-[var(--surface-canvas)] p-2 pb-20 sm:p-3.5 md:pb-3.5"
+      className="min-h-screen bg-[var(--surface-canvas)] p-2 pb-20 sm:p-3.5 lg:pb-3.5"
     >
       <div className="mx-auto flex min-h-[calc(100vh-1.75rem)] max-w-[1440px] flex-col overflow-hidden rounded-[28px] border border-[var(--border-glass)] bg-[var(--surface-frame)] shadow-[var(--shadow-glass)]">
         {/* Top Bar with centered AI Search Pill matching 1.png */}
@@ -217,14 +217,14 @@ export function SmartHubClient() {
                 <Link
                   href="/"
                   aria-label="مرکز فرمان"
-                  className="press-feedback flex h-9 w-9 items-center justify-center rounded-full text-[var(--text-secondary)] hover:bg-black/5 hover:text-[var(--text-primary)]"
+                  className="press-feedback flex h-9 w-9 items-center justify-center rounded-full text-[var(--text-secondary)] hover:bg-black/5 hover:text-[var(--text-primary)] dark:hover:bg-white/10"
                 >
                   <LayoutGrid className="h-4 w-4" aria-hidden="true" />
                 </Link>
                 <Link
                   href="/fleet"
                   aria-label="زمان‌بندی و ناوگان"
-                  className="press-feedback flex h-9 w-9 items-center justify-center rounded-full text-[var(--text-secondary)] hover:bg-black/5 hover:text-[var(--text-primary)]"
+                  className="press-feedback flex h-9 w-9 items-center justify-center rounded-full text-[var(--text-secondary)] hover:bg-black/5 hover:text-[var(--text-primary)] dark:hover:bg-white/10"
                 >
                   <Calendar className="h-4 w-4" aria-hidden="true" />
                 </Link>
@@ -232,28 +232,28 @@ export function SmartHubClient() {
                   type="button"
                   onClick={() => sendPrompt("وضعیت مصرف انرژی و سوخت را بررسی کن")}
                   aria-label="مصرف انرژی"
-                  className="press-feedback flex h-9 w-9 items-center justify-center rounded-full text-[var(--text-secondary)] hover:bg-black/5 hover:text-[var(--text-primary)]"
+                  className="press-feedback flex h-9 w-9 items-center justify-center rounded-full text-[var(--text-secondary)] hover:bg-black/5 hover:text-[var(--text-primary)] dark:hover:bg-white/10"
                 >
                   <Zap className="h-4 w-4" aria-hidden="true" />
                 </button>
                 <Link
                   href="/fleet"
                   aria-label="رهگیری حمل‌ونقل"
-                  className="press-feedback flex h-9 w-9 items-center justify-center rounded-full text-[var(--text-secondary)] hover:bg-black/5 hover:text-[var(--text-primary)]"
+                  className="press-feedback flex h-9 w-9 items-center justify-center rounded-full text-[var(--text-secondary)] hover:bg-black/5 hover:text-[var(--text-primary)] dark:hover:bg-white/10"
                 >
                   <Truck className="h-4 w-4 rtl-flip" aria-hidden="true" />
                 </Link>
                 <Link
                   href="/analytics"
                   aria-label="تحلیل عملکرد"
-                  className="press-feedback flex h-9 w-9 items-center justify-center rounded-full text-[var(--text-secondary)] hover:bg-black/5 hover:text-[var(--text-primary)]"
+                  className="press-feedback flex h-9 w-9 items-center justify-center rounded-full text-[var(--text-secondary)] hover:bg-black/5 hover:text-[var(--text-primary)] dark:hover:bg-white/10"
                 >
                   <BarChart2 className="h-4 w-4" aria-hidden="true" />
                 </Link>
                 <Link
                   href="/reports"
                   aria-label="گزارش‌های موجودی"
-                  className="press-feedback flex h-9 w-9 items-center justify-center rounded-full text-[var(--text-secondary)] hover:bg-black/5 hover:text-[var(--text-primary)]"
+                  className="press-feedback flex h-9 w-9 items-center justify-center rounded-full text-[var(--text-secondary)] hover:bg-black/5 hover:text-[var(--text-primary)] dark:hover:bg-white/10"
                 >
                   <FileText className="h-4 w-4" aria-hidden="true" />
                 </Link>
@@ -261,16 +261,16 @@ export function SmartHubClient() {
 
               <div className="flex flex-col items-center gap-2 rounded-full p-1.5 glass-pill">
                 <Link
-                  href="/reports"
+                  href="/settings"
                   aria-label="تنظیمات ناوگان"
-                  className="press-feedback flex h-9 w-9 items-center justify-center rounded-full text-[var(--text-secondary)] hover:bg-black/5 hover:text-[var(--text-primary)]"
+                  className="press-feedback flex h-9 w-9 items-center justify-center rounded-full text-[var(--text-secondary)] hover:bg-[var(--surface-subcard-muted)] hover:text-[var(--text-primary)]"
                 >
                   <Settings className="h-4 w-4" aria-hidden="true" />
                 </Link>
                 <Link
-                  href="/"
-                  aria-label="بازگشت به فرمان"
-                  className="press-feedback flex h-9 w-9 items-center justify-center rounded-full text-[var(--text-secondary)] hover:bg-black/5 hover:text-[#ff571a]"
+                  href="/login"
+                  aria-label="خروج از سامانه"
+                  className="press-feedback flex h-9 w-9 items-center justify-center rounded-full text-[var(--text-secondary)] hover:bg-[var(--surface-subcard-muted)] hover:text-[#ff571a]"
                 >
                   <LogOut className="h-4 w-4 rtl-flip" aria-hidden="true" />
                 </Link>
@@ -297,7 +297,7 @@ export function SmartHubClient() {
                     {/* Stenciled industrial code badge matching 1.png */}
                     <div
                       dir="ltr"
-                      className="pointer-events-none absolute bottom-14 end-[14%] hidden text-start font-mono text-[11px] font-black tracking-widest text-white/35 sm:block"
+                      className="pointer-events-none absolute bottom-14 end-[14%] hidden text-start text-[11px] font-black tracking-widest text-white/35 sm:block"
                     >
                       {activeContainer.code}
                     </div>
@@ -562,7 +562,7 @@ export function SmartHubClient() {
                     </span>
                   </div>
 
-                  <div className="relative min-h-[210px] flex-1 overflow-hidden rounded-2xl border border-white/70">
+                  <div className="relative min-h-[210px] flex-1 overflow-hidden rounded-2xl border border-white/70 dark:border-white/15">
                     <img
                       src="/images/route-terrain-map.png"
                       alt="نقشه سه‌بعدی مسیر ریلی بهینه‌سازی‌شده"
@@ -595,7 +595,7 @@ export function SmartHubClient() {
                         type="button"
                         onClick={() => setMapZoom((z) => Math.max(1.02, Number((z - 0.08).toFixed(2))))}
                         aria-label="کوچک‌نمایی نقشه"
-                        className="press-feedback flex h-6 w-6 items-center justify-center rounded-full hover:bg-black/5"
+                        className="press-feedback flex h-6 w-6 items-center justify-center rounded-full hover:bg-black/5 dark:hover:bg-white/10"
                       >
                         <Minus className="h-3 w-3" aria-hidden="true" />
                       </button>
@@ -603,7 +603,7 @@ export function SmartHubClient() {
                         type="button"
                         onClick={() => setMapZoom((z) => Math.min(1.4, Number((z + 0.08).toFixed(2))))}
                         aria-label="بزرگ‌نمایی نقشه"
-                        className="press-feedback flex h-6 w-6 items-center justify-center rounded-full hover:bg-black/5"
+                        className="press-feedback flex h-6 w-6 items-center justify-center rounded-full hover:bg-black/5 dark:hover:bg-white/10"
                       >
                         <Plus className="h-3 w-3" aria-hidden="true" />
                       </button>
@@ -719,9 +719,6 @@ export function SmartHubClient() {
                                       >
                                         {unit.shortCode}
                                       </bdi>
-                                      <span className="shrink-0 rounded-full bg-[var(--surface-subcard-muted)] px-1.5 py-0.5 text-[9px] font-semibold text-[var(--text-secondary)]">
-                                        {unit.status}
-                                      </span>
                                     </div>
                                     <div className="my-1.5 flex h-12 items-center justify-center">
                                       <img

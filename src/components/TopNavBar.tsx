@@ -74,7 +74,7 @@ export function TopNavBar({
         {variant === "command" ? (
           <nav
             aria-label="منوی اصلی"
-            className="hidden items-center gap-1.5 md:flex"
+            className="hidden items-center gap-1 lg:flex"
           >
             {NAV_TABS.map((tab) => {
               const isActive = tab.id === activeId;
@@ -83,7 +83,7 @@ export function TopNavBar({
                   key={tab.id}
                   href={tab.href}
                   aria-current={isActive ? "page" : undefined}
-                  className={`press-feedback focus-ring-brand rounded-full px-4 py-2 text-[13px] font-semibold transition-colors ${
+                  className={`press-feedback focus-ring-brand whitespace-nowrap rounded-full px-3.5 py-2 text-xs font-semibold transition-colors ${
                     isActive
                       ? "bg-[#ff571a] text-white shadow-[0_8px_20px_-6px_rgba(255,87,26,0.55)]"
                       : "glass-pill text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
@@ -97,16 +97,16 @@ export function TopNavBar({
         ) : (
           <nav
             aria-label="مسیر سریع"
-            className="hidden items-center gap-1.5 lg:flex"
+            className="hidden items-center gap-1 lg:flex"
           >
-            {NAV_TABS.slice(0, 3).map((tab) => {
+            {NAV_TABS.slice(0, 5).map((tab) => {
               const isActive = tab.id === activeId;
               return (
                 <Link
                   key={tab.id}
                   href={tab.href}
                   aria-current={isActive ? "page" : undefined}
-                  className={`press-feedback focus-ring-brand rounded-full px-3.5 py-1.5 text-xs font-semibold ${
+                  className={`press-feedback focus-ring-brand whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-semibold ${
                     isActive
                       ? "bg-[#ff571a] text-white shadow-sm"
                       : "glass-pill text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
@@ -144,7 +144,7 @@ export function TopNavBar({
             type="button"
             aria-label="فرمان صوتی"
             onClick={() => onSearchSubmit?.("کانتینرهای فعال در مسیر بندرعباس")}
-            className="press-feedback focus-ring-brand flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[var(--text-secondary)] hover:bg-black/5 hover:text-[var(--text-primary)]"
+            className="press-feedback focus-ring-brand flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[var(--text-secondary)] hover:bg-black/5 hover:text-[var(--text-primary)] dark:hover:bg-white/10"
           >
             <Mic className="h-3.5 w-3.5" aria-hidden="true" />
           </button>
@@ -174,7 +174,7 @@ export function TopNavBar({
             className="glass-pill press-feedback focus-ring-brand relative flex h-9 w-9 items-center justify-center rounded-full text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
           >
             <Bell className="h-4 w-4" aria-hidden="true" />
-            <span className="absolute top-2 end-2.5 h-2 w-2 rounded-full bg-[#ff571a] ring-2 ring-white" />
+            <span className="absolute top-2 end-2.5 h-2 w-2 rounded-full bg-[#ff571a] ring-2 ring-white dark:ring-[#141b28]" />
           </button>
 
           {notifOpen && (
@@ -222,7 +222,8 @@ export function TopNavBar({
         </div>
 
         <Link
-          href="/fleet"
+          href="/settings"
+          aria-label="پروفایل و تنظیمات آرش مرادی"
           className="glass-pill press-feedback focus-ring-brand flex items-center gap-2 rounded-full p-1 pe-2.5"
         >
           <img
@@ -266,7 +267,7 @@ export function TopNavBar({
           </div>
           <div className="mt-2 flex flex-wrap gap-1.5 text-[11px]">
             <Link
-              href="/hub"
+              href="/shipments"
               onClick={() => setSearchOpen(false)}
               className="rounded-full bg-[#ff571a]/10 px-2.5 py-1 font-medium text-[#ff571a]"
             >
@@ -275,9 +276,16 @@ export function TopNavBar({
             <Link
               href="/fleet"
               onClick={() => setSearchOpen(false)}
-              className="rounded-full bg-black/5 px-2.5 py-1 font-medium text-[var(--text-secondary)] dark:bg-white/10"
+              className="rounded-full bg-[var(--surface-subcard-muted)] px-2.5 py-1 font-medium text-[var(--text-secondary)]"
             >
               کامیون <bdi dir="ltr">TRK#45272</bdi>
+            </Link>
+            <Link
+              href="/warehouses"
+              onClick={() => setSearchOpen(false)}
+              className="rounded-full bg-[var(--surface-subcard-muted)] px-2.5 py-1 font-medium text-[var(--text-secondary)]"
+            >
+              انبارهای فعال
             </Link>
           </div>
         </div>

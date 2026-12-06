@@ -19,6 +19,7 @@ import {
   Truck,
   Warehouse,
 } from "lucide-react";
+import Link from "next/link";
 import { useRef, useState } from "react";
 import {
   COMMAND_OVERVIEW_BY_RANGE,
@@ -112,7 +113,7 @@ export function CommandHubClient() {
   return (
     <div
       ref={containerRef}
-      className="min-h-screen bg-[var(--surface-canvas)] p-2 pb-20 sm:p-3.5 md:pb-3.5"
+      className="min-h-screen bg-[var(--surface-canvas)] p-2 pb-20 sm:p-3.5 lg:pb-3.5"
     >
       {/* Main Framed Canvas matching Ideas/4.png */}
       <div className="relative mx-auto flex min-h-[calc(100vh-1.75rem)] max-w-[1440px] flex-col justify-between overflow-hidden rounded-[28px] border border-[var(--border-glass)] bg-[var(--surface-frame)] shadow-[var(--shadow-glass)]">
@@ -311,13 +312,21 @@ export function CommandHubClient() {
                 aria-label="جریان زنده لجستیک"
                 className="hud-card rounded-[24px] p-4 glass-panel"
               >
-                <div className="mb-3 flex items-center gap-2">
-                  <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[var(--surface-subcard-muted)] text-[var(--text-secondary)]">
-                    <Truck className="h-3.5 w-3.5 rtl-flip" aria-hidden="true" />
-                  </span>
-                  <h2 className="text-[13px] font-extrabold text-[var(--text-primary)]">
-                    جریان زنده لجستیک
-                  </h2>
+                <div className="mb-3 flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2">
+                    <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[var(--surface-subcard-muted)] text-[var(--text-secondary)]">
+                      <Truck className="h-3.5 w-3.5 rtl-flip" aria-hidden="true" />
+                    </span>
+                    <h2 className="text-[13px] font-extrabold text-[var(--text-primary)]">
+                      جریان زنده لجستیک
+                    </h2>
+                  </div>
+                  <Link
+                    href="/flow"
+                    className="text-[11px] font-bold text-[#ff571a] hover:underline"
+                  >
+                    مشاهده مسیرها
+                  </Link>
                 </div>
 
                 <div className="overflow-hidden rounded-2xl border border-[var(--border-glass)] shadow-inner">
@@ -397,12 +406,17 @@ export function CommandHubClient() {
                       شناسه رهگیری
                     </div>
                     <div className="mt-0.5 flex items-center justify-between">
-                      <bdi
-                        dir="ltr"
-                        className="text-base font-black tracking-normal text-[var(--text-primary)]"
+                      <Link
+                        href="/shipments"
+                        className="hover:text-[#ff571a] transition-colors"
                       >
-                        {activeShipment.code}
-                      </bdi>
+                        <bdi
+                          dir="ltr"
+                          className="text-base font-black tracking-normal text-[var(--text-primary)] hover:text-[#ff571a]"
+                        >
+                          {activeShipment.code}
+                        </bdi>
+                      </Link>
                       <span className="text-[11px] font-semibold text-[#ff571a]">
                         {activeShipment.eta}
                       </span>
@@ -636,9 +650,9 @@ export function CommandHubClient() {
                             title={`${col.month}: ${col.label}`}
                             className={`inv-bar-fill w-full rounded-t-md ${
                               col.tone === "muted"
-                                ? "bg-gradient-to-t from-slate-300/70 to-slate-400/80"
+                                ? "bg-gradient-to-t from-slate-300/70 to-slate-400/80 dark:from-slate-600/70 dark:to-slate-500/80"
                                 : col.tone === "soft"
-                                  ? "bg-gradient-to-t from-slate-200/70 to-amber-200/85"
+                                  ? "bg-gradient-to-t from-slate-200/70 to-amber-200/85 dark:from-slate-600/60 dark:to-amber-400/70"
                                   : col.tone === "amber"
                                     ? "bg-gradient-to-t from-amber-100/80 to-[#ffbc42]"
                                     : col.tone === "gold"

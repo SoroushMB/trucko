@@ -49,7 +49,7 @@ export function AnalyticsClient() {
   return (
     <div
       ref={rootRef}
-      className="min-h-screen bg-[var(--surface-canvas)] p-2 pb-20 sm:p-3.5 md:pb-3.5"
+      className="min-h-screen bg-[var(--surface-canvas)] p-2 pb-20 sm:p-3.5 lg:pb-3.5"
     >
       <div className="mx-auto flex min-h-[calc(100vh-1.75rem)] max-w-[1440px] flex-col overflow-hidden rounded-[28px] border border-[var(--border-glass)] bg-[var(--surface-frame)] shadow-[var(--shadow-glass)]">
         <TopNavBar activeId="analytics" variant="command" />
@@ -118,7 +118,7 @@ export function AnalyticsClient() {
               <div className="grid grid-cols-6 items-end gap-3 pt-4">
                 {PERFORMANCE_BARS.map((bar, idx) => (
                   <div key={bar.month} className="flex flex-col items-center gap-2">
-                    <div className="bg-hatch-subtle flex h-44 w-full max-w-[34px] items-end rounded-full bg-black/[0.03] p-1 dark:bg-white/[0.05]">
+                    <div className="bg-hatch-subtle flex h-44 w-full max-w-[34px] items-end rounded-full bg-[var(--surface-subcard-muted)] p-1">
                       <div
                         className={`an-bar w-full rounded-full ${
                           idx % 2 === 0
